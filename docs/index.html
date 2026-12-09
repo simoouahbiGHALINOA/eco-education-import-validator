@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Strict CSV validation for student, course, and assessment imports.">
+    <title>ECO Education Import Validator</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; color: #162334; background: #f3f7fa; }
+      body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; }
+      h1 { line-height: 1.1; color: #075985; }
+      section, pre { background: white; border: 1px solid #d5e1e9; border-radius: .75rem; padding: 1.25rem; }
+      code { color: #075985; }
+      li { margin: .5rem 0; }
+      a { color: #075985; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Education data quality · TypeScript service</p>
+      <h1>Validate a batch before it reaches your student systems.</h1>
+      <p>Check student, course, and assessment CSV exports with bounded parsing and actionable row-level diagnostics. Uploaded records are validated in memory and are not retained.</p>
+      <section>
+        <h2>Supported records</h2>
+        <ul>
+          <li><strong>Students:</strong> identity, cohort, email, and enrollment date.</li>
+          <li><strong>Courses:</strong> title, cohort, and ordered course dates.</li>
+          <li><strong>Assessments:</strong> student/course references, submission date, and score bounds.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Built-in safeguards</h2>
+        <p>Strict headers, quoted CSV parsing, a 1 MiB payload ceiling, a 5,000-row cap, and explicit diagnostics keep batch preflight predictable.</p>
+        <p><a href="architecture.md">Read the architecture notes</a> · <a href="https://github.com/simoouahbiGHALINOA/eco-education-import-validator">Source and API usage</a></p>
+      </section>
+      <pre><code>POST /validate
+{ "entity": "students", "csv": "studentId,firstName,lastName,email,cohortId,enrolledAt\n..." }</code></pre>
+    </main>
+  </body>
+</html>

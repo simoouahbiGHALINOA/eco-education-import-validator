@@ -1,48 +1,54 @@
-# eco-education-import-validator
+# ECO Education Import Validator
 
-A typed batch-import pipeline with schema validation, normalization, and rejection reporting.
+Strict TypeScript HTTP service for validating education CSV batches before import. The validator reports row and field diagnostics; it never stores or imports submitted data.
 
-## Domain
+## Requirements and commands
 
-This repository implements a concrete education operations design around learners and activity records.
-
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
+Node.js 22 or later.
 
 ```powershell
 npm ci
+npm run check
+npm run lint
+npm test
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /learners`
-- `POST /learners`
+The server binds to `127.0.0.1:4173` by default. Set `PORT` to change the port.
+
+## API
+
+- `GET /health` — liveness check.
+- `GET /` — supported entities and endpoint metadata.
+- `POST /validate` — validates a CSV document.
+
+```json
+{
+  "entity": "students",
+  "csv": "studentId,firstName,lastName,email,cohortId,enrolledAt\nS-100,Ada,Lovelace,ada@example.org,C-10,2026-09-01"
+}
+```
+
+Entities and exact columns:
+
+| Entity | Columns |
+| --- | --- |
+| `students` | `studentId,firstName,lastName,email,cohortId,enrolledAt` |
+| `courses` | `courseId,title,cohortId,startsOn,endsOn` |
+| `assessments` | `assessmentId,studentId,courseId,score,maxScore,submittedAt` |
+
+Dates use `YYYY-MM-DD`; assessment scores must be non-negative and no greater than a positive `maxScore`. The JSON request body is capped just above 1 MiB and CSV content at 1 MiB. A maximum of 5,000 data rows is processed. Validation errors are returned as diagnostics with record row numbers (header is row 1), field names when applicable, stable error codes, and human-readable messages. A syntactically valid request returns HTTP 200 even if its CSV contains data diagnostics; malformed request JSON/shape returns 400 and oversized requests return 413.
 
 Example:
 
 ```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/learners
+'{"entity":"students","csv":"studentId,firstName,lastName,email,cohortId,enrolledAt`nS-1,Ada,Lovelace,ada@example.org,C-1,2026-09-01"}' |
+  curl.exe -sS -H "Content-Type: application/json" --data-binary "@-" http://127.0.0.1:4173/validate
 ```
 
-## Tests
+## Scope and privacy
 
-```powershell
-npm ci
-npm test
-npm run check
-```
+This service is a preflight validator, not a student information system. It has no database, does not persist CSV contents, and logs no record data. Deploy behind authentication and transport security before exposing it beyond a trusted local network.
 
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+See [architecture](docs/architecture.md) for parsing and validation boundaries.
