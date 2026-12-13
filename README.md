@@ -75,13 +75,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 🌿 Project and live website
+## 🎓 📚 📥 ✅️ 🧰 🌮 🦔 Education Import Validator
 
-**Education Import Validator** - Strict education CSV preflight validation for student, course, and assessment imports.
+**About:** Strict education CSV preflight validation for student, course, and assessment imports.
 
 🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-education-import-validator/](https://simoouahbighalinoa.github.io/eco-education-import-validator/)
 
-🌍 This repository is part of ECO-SYS. Developers, researchers, educators, and community members are invited to explore the project, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
 
 ✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
